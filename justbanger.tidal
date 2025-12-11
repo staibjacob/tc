@@ -1,0 +1,108 @@
+spam ""
+bpm 100
+
+d1 $
+    slow 8 $
+    n "[f2 ~ ~ cs3 f3 d3]*2@12 f2 f2 ~ f2 ~ ~ cs3 f3 d3\
+    \f2 ~ ~ cs3 f3 d3 f2 f2 ~ f2 _ _ ~ cs3 f3 d3 f2 ~ ~ cs3 f3 d3 f2 f2 ~ f2 ~ ~\
+    \ cs3 f3 d3 f2 ~ ~ cs3 ~ ~ f3 ~ ~ d3 ~ ~ _ _ _" # s "midi1"
+
+
+
+bpm 200
+
+d1 $ 
+    loop4 $ 
+    every 4 (shift' 0.25) $
+    s "b:6"
+
+do
+bpm 200
+d1 $
+  -- sometimes (within (0.5,0.75) (|+|speed 18)) $
+  rarely (const $ sound  "<~ ~ c:2 ~>*8") $
+  -- every 6 (within (0, 0.25) sh) $
+  -- every 16 (within (0.25,0.5) (striate 8)) $
+  -- every 8 (iter 18) $
+  -- rarely (spike) $
+  -- every 6 (|+| accelerate "8") $
+  -- whenmod 10 4 (iter 8) $
+  -- whenmod 8 5 (within (0.1,0.3) (ghost' 0.125)) $
+  -- foldEvery [2,5] (shift' 0.25) $ 
+  slowcat [
+  every 4 (jux rev) $ s (samples "akuma1*8" (run 8)), 
+  s (samples "akuma2*8" (run 8)), 
+  s (samples "akuma3*8" (run 8)), -- |+| accelerate "-2"
+  s (samples "akuma4*8" (run 8))]
+  |+| unit "c" |+| speed 8 |+| cut 1
+let pat1 = "<c3 cs2 ~ f2 ~ f2 ~ ~>*8"
+let pat2 = "<e3 e2 ef3 f3a g3 g5>*8, <gf7>*1"
+d2 $
+  g $
+  stack [
+  n pat1 # s "midi1",
+  n pat2 # s "midi2"
+  ]
+
+spam ""
+
+
+do
+    bpm 140
+    let pat1 = "<2 ~ ~ 2 ~ ~ 2 ~ <2 3 ~ ~ 4>>*8"
+    let pat2 = "<2 ~ ~ 2 ~ ~ 2 ~ ~ [10 9 ~ 7]>*8"
+    d1 $
+        --gtfo $
+        whenmod 17 10 (sh) $ 
+        rarely (spike) $
+        every 9 (rip 0.25 0.75) $
+        whenmod 74 70 (move) $
+        sometimes (move) $
+        sometimes (ghost) $ 
+        whenmod 8 5 (jux rev) $
+        rarely (ghost' 0.125) $
+        whenmod 9 2 (slow 3 . (# cut 1)) $
+        stack [
+        n pat1 # s "c" # hpf 500 # s "s*3?",
+        n pat2 # s "p:3" # hpf 700 # pan (slow 8 sine2) # room 0.4,
+        sometimes (# crush 3) $ n "0*4" # s "k:1",
+        n "0*32" # s "p:18" # cut 1 # hpf 300, 
+        n "18<11 16 13>*8" # s "short2" # cut 1 # gain 0.6 # pan (slow 8 sine),
+        sometimes (fast 4) $ loop4 $ fast 2 $ n "0" # s "b:2" # cut 1
+        ]
+    
+
+d2 $ s "hh:1*32" 
+
+d2 $ ccv "20 40 60 80 100" # ccn 30 # s "midi1"
+
+d2 $ ccn "30*4" # ccv (range 20 100 $ slow 30 sine) # s "midi1"
+
+
+
+d1 $ stack [
+  midibend (segment 128 $ range 8193 16383 $ saw),
+  note "c"
+  ] # s "midi1" # midichan 4
+
+
+d1 $ stack [
+  midibend (smooth "0@2 8193@10 8193@0.1"),
+  note "c" 
+  ] # s "midi2" # midichan 4
+s
+
+d2 $ every 4 (# speed 4) $ s "k:0*4" # nudge 8
+
+d2 silence
+bpm 170
+
+
+d3 $ stack [
+every 5 (const $ sound "p") $ every 10 (const $ sound "p:3*3") $ 
+whenmod 16 12 (const $ sound "~ k [~ k,hh] ~") $ 
+every 2 (density 2) $
+sound "~ k" |+| speed "0.8" ,
+whenmod 10 4 (const $ s "<hh:1 hh:5 hh>*16") $ s "k:1*4"
+]
+

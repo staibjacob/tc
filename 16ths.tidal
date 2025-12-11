@@ -1,0 +1,23 @@
+
+do
+    d1 $
+        every 11 (wallOfSound) $
+        rarely (ghost' 0.01) $
+        whenmod 19 17 (fast 1.5 . jux rev) $
+        whenmod 19 17 (# speed 1.5) $
+        whenmod 19 17 (# cut 1) $
+        whenmod 6 4 (ghost' 0.2) $
+        rarely (jit 0.2 1) $
+        every 15 (move . jit 0.7 0.9) $
+        stack [
+        s "<k:2>*4"
+        , s "<hh:4*3@3 hh:9>*16" # cut 1 # pan 0.2
+        , s "<short2 ~ ~ ~ ~>*16" # cut 2 # hpf 600
+        , s "<p:1 p:3 p:4 p:2 p:8 ~ ~ c:3 ~ ~ p:2 ~ p:5>*16" # pan (slow 16 sine)
+        ]
+
+
+ do
+     d2 $
+        
+        s "b:5" # loop4 8 # slice 16

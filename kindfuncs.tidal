@@ -1,0 +1,14 @@
+bpm 130
+
+
+d1 $ rip' 0.4 0.97797 1 1.4 5 $ ghost'' 0.3 id $ n "0*3 <3 2 1> [2 4]" # s "p"
+
+d1 $ jit 0 13 $ ghost' 0.25 $ n "~ ~ 1 2 2 ~ 2 ~ 3*2 ~ 3" # s "k"
+
+d1 $ spike $ ghost' 0.1 $ s "k*2 p*2"
+
+d2 $ s "s:1*4"
+
+d1 $ sound "k" # delay "0.4" # delaytime "0.25" # delayfeedback "0.7"
+
+d1 $ brakk $ s "b:6" # speed (130/110) # legato 2

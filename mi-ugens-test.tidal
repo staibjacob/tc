@@ -1,0 +1,29 @@
+
+bpm 100
+
+d1 $ s "braids" # freq 200
+  # ringsfreq 440
+  # ringsstruct 0.3
+  # ringsbright 0.8
+  # ringsdamp 0.2
+  # ringspos 0.4
+  # ringsmodel 1
+
+
+d1 $ s "braids ~ ~ ~" # freq 220
+  # warpsalgo 1 # warpstimb 1 # warpsfreq 1000
+
+
+d1 $ s "short:1*2 ~*2"
+  # ripplescf 500
+  # ripplesreson 0.8
+  # ripplesdrive 2
+
+
+
+d1 $ n "0 2 3 ~" # s "braids"
+  # cloudspos 0.3
+  # cloudssize 0.2
+  # cloudsdens 0.8
+  # cloudsfb 0.3
+

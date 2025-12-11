@@ -1,0 +1,56 @@
+
+do 
+let pat1 = "0 ~ 0 ~ ~ 0*2 0 ~ 0*2 <~ ~<0*2 0>> ~ ~ ~ ~ ~"
+let pat2 = "<~ 0>*4"
+d2 $
+  --whenmod 15 13 (const $ s "<long2:3 short2:1 ~ ~ short2:5 short:5 ~ short:1 short:3\
+  -- \ short2:4 short2:11 ~ short:9>*13") $
+  every 32 (const $ sound "hh:1*15 ~ ~ ~ ~") $
+  whenmod 8 4 (within (0.0,0.25) move) $
+  every 7 (within (0.5,0.75) (slow 3) . jux rev . spike) $
+  every 9 (slow 5) $
+  whenmod 8 3 (ghost' 0.1234567) $
+  stack [
+  -- --n pat1 # s "k:0/2",
+  --every 4 (# room 0.7) $ n pat2 # s "c:2",
+  --n "<0 0 ~ 0 ~ 0 0 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~>*16" # s "p:8 p:0 p:5" # pan (slow 8 sine) # gain 0.85,
+  n "[<cs7,f6><e5,d7>]/4[<fs6,a4>]/4" # s "midi2",
+  every 4 (|+| n "<0 0 1 0 1 0 0>*32") $ n "0 ~ ~ 0 ~ ~ 0 ~ ~ ~ \
+  \<~ ~ ~<0 ~ ~ 0 ~>>*16" # s "b18b" # speed "[1 2 9 -1]" # cut 3
+  ]
+
+
+
+
+resetCycles
+
+-- main
+do
+bpm 200
+d1 $
+  g $
+  sometimes (within (0.5,0.75) (|+|speed 18)) $
+  -- sometimes (const $ sound  "<~ ~ c:2 ~>*8") $
+  every 6 (within (0, 0.25) sh) $
+  every 16 (within (0.25,0.5) (striate 8)) $
+  every 8 (iter 18) $
+  rarely (spike) $
+  every 6 (|+| accelerate "8") $
+  whenmod 10 4 (iter 8) $
+  whenmod 8 5 (within (0.1,0.3) (ghost' 0.125)) $
+  foldEvery [2,5] (shift' 0.25) $ 
+  slowcat [
+  every 4 (jux rev) $ s (samples "akuma1*8" (run 8)), 
+  s (samples "akuma2*8" (run 8)), 
+  s (samples "akuma3*8" (run 8)) |+| accelerate "-2",
+  s (samples "akuma4*8" (run 8))] |+| gain 1
+  |+| unit "c" |+| speed 8 |+| cut 1
+let pat1 = "<f5 d6 ~ gf6 ~ e5 ~>*8"
+let pat2 = "<1>*8, <gf7>*1"
+d2 $
+  -- g $
+  stack [
+  every 4 (|+| "g3<f3 d3 gf3 ~>*32") $ n pat1 # s "midi1" # gain 0.7
+  --n pat2 # s "b18b" # cut 2 # speed pat2 # gain 0.9
+  ]
+
